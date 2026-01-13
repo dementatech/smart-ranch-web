@@ -1,0 +1,356 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==== UG-STAYS Design Tokens ==== */
+/* Fresh, modern property platform with emerald/teal theme */
+
+:root {
+  /* Light Mode - Clean, trustworthy, fresh */
+  --background: oklch(0.985 0.002 120); /* Very light warm white */
+  --foreground: oklch(0.145 0.02 240); /* Dark slate */
+  
+  --card: oklch(1 0 0); /* Pure white */
+  --card-foreground: oklch(0.145 0.02 240);
+  
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0.02 240);
+  
+  --primary: oklch(0.65 0.19 160); /* Emerald green */
+  --primary-foreground: oklch(1 0 0);
+  
+  --secondary: oklch(0.96 0.01 240); /* Light slate */
+  --secondary-foreground: oklch(0.25 0.02 240);
+  
+  --muted: oklch(0.96 0.005 160); /* Light emerald tint */
+  --muted-foreground: oklch(0.45 0.02 240);
+  
+  --accent: oklch(0.75 0.15 175); /* Teal accent */
+  --accent-foreground: oklch(0.1 0.02 175);
+  
+  --destructive: oklch(0.55 0.22 25); /* Warm red */
+  --destructive-foreground: oklch(1 0 0);
+  
+  --border: oklch(0.90 0.005 240); /* Light border */
+  --input: oklch(0.96 0.005 240);
+  --ring: oklch(0.65 0.19 160); /* Emerald ring */
+  
+  /* Chart colors for analytics */
+  --chart-1: oklch(0.65 0.19 160); /* Emerald */
+  --chart-2: oklch(0.70 0.15 175); /* Teal */
+  --chart-3: oklch(0.75 0.18 85); /* Amber */
+  --chart-4: oklch(0.60 0.20 280); /* Purple */
+  --chart-5: oklch(0.65 0.18 220); /* Blue */
+  
+  --radius: 0.75rem;
+  
+  /* Sidebar - Clean white */
+  --sidebar: oklch(0.99 0.002 160);
+  --sidebar-foreground: oklch(0.25 0.02 240);
+  --sidebar-primary: oklch(0.65 0.19 160);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent: oklch(0.95 0.02 160);
+  --sidebar-accent-foreground: oklch(0.25 0.02 240);
+  --sidebar-border: oklch(0.92 0.005 240);
+  --sidebar-ring: oklch(0.65 0.19 160);
+  
+  /* UG-STAYS Custom Properties */
+  --emerald-glow: oklch(0.65 0.19 160 / 0.25);
+  --teal-glow: oklch(0.70 0.15 175 / 0.25);
+  --gradient-start: oklch(0.65 0.19 160);
+  --gradient-end: oklch(0.60 0.15 175);
+}
+
+.dark {
+  /* Dark Mode - Sophisticated, modern */
+  --background: oklch(0.12 0.015 240); /* Dark slate */
+  --foreground: oklch(0.96 0.005 160); /* Warm white with emerald tint */
+  
+  --card: oklch(0.16 0.015 240); /* Slightly lighter slate */
+  --card-foreground: oklch(0.96 0.005 160);
+  
+  --popover: oklch(0.16 0.015 240);
+  --popover-foreground: oklch(0.96 0.005 160);
+  
+  --primary: oklch(0.70 0.18 160); /* Brighter emerald for dark mode */
+  --primary-foreground: oklch(0.12 0.015 240);
+  
+  --secondary: oklch(0.22 0.015 240);
+  --secondary-foreground: oklch(0.92 0.005 160);
+  
+  --muted: oklch(0.22 0.015 240);
+  --muted-foreground: oklch(0.65 0.01 160);
+  
+  --accent: oklch(0.75 0.14 175); /* Teal accent */
+  --accent-foreground: oklch(0.12 0.015 240);
+  
+  --destructive: oklch(0.60 0.25 25);
+  --destructive-foreground: oklch(0.98 0.005 60);
+  
+  --border: oklch(0.28 0.015 240);
+  --input: oklch(0.22 0.015 240);
+  --ring: oklch(0.70 0.18 160);
+  
+  /* Chart colors - brighter for dark mode */
+  --chart-1: oklch(0.70 0.18 160);
+  --chart-2: oklch(0.75 0.14 175);
+  --chart-3: oklch(0.80 0.16 85);
+  --chart-4: oklch(0.70 0.18 280);
+  --chart-5: oklch(0.70 0.16 220);
+  
+  /* Sidebar - Dark */
+  --sidebar: oklch(0.14 0.015 240);
+  --sidebar-foreground: oklch(0.92 0.005 160);
+  --sidebar-primary: oklch(0.70 0.18 160);
+  --sidebar-primary-foreground: oklch(0.12 0.015 240);
+  --sidebar-accent: oklch(0.22 0.015 240);
+  --sidebar-accent-foreground: oklch(0.92 0.005 160);
+  --sidebar-border: oklch(0.28 0.015 240);
+  --sidebar-ring: oklch(0.70 0.18 160);
+  
+  /* Custom Properties - Dark */
+  --emerald-glow: oklch(0.70 0.18 160 / 0.3);
+  --teal-glow: oklch(0.75 0.14 175 / 0.3);
+  --gradient-start: oklch(0.70 0.18 160);
+  --gradient-end: oklch(0.65 0.14 175);
+}
+
+/* Base layer */
+@layer base {
+  * {
+    @apply border-border;
+    outline-color: var(--ring);
+  }
+  
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+  
+  /* Smooth scrolling */
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  /* Selection color */
+  ::selection {
+    background-color: oklch(0.65 0.19 160 / 0.3);
+    color: oklch(0.15 0.02 240);
+  }
+  
+  .dark ::selection {
+    background-color: oklch(0.70 0.18 160 / 0.4);
+    color: oklch(0.98 0.005 160);
+  }
+}
+
+/* Component utilities */
+@layer components {
+  /* Primary gradient button */
+  .btn-primary-gradient {
+    @apply bg-gradient-to-r from-emerald-500 to-teal-600 text-white font-medium;
+    @apply hover:shadow-lg hover:shadow-emerald-500/25 transition-all;
+    @apply hover:-translate-y-0.5 active:translate-y-0;
+  }
+  
+  /* Card with hover effect */
+  .card-hover {
+    @apply bg-card border border-border rounded-xl;
+    @apply hover:shadow-xl hover:shadow-emerald-500/5 hover:border-emerald-200;
+    @apply dark:hover:border-emerald-800/50;
+    @apply transition-all duration-300 hover:-translate-y-1;
+  }
+  
+  /* Glass effect */
+  .glass {
+    @apply bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl;
+    @apply border border-white/20 dark:border-slate-700/50;
+  }
+
+  .glass-card {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+  }
+  
+  /* Emerald glow effect */
+  .glow-emerald {
+    box-shadow: 0 0 40px var(--emerald-glow);
+  }
+  
+  /* Teal glow effect */
+  .glow-teal {
+    box-shadow: 0 0 40px var(--teal-glow);
+  }
+  
+  /* Badge styles */
+  .badge-emerald {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+    @apply bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400;
+  }
+  
+  .badge-teal {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+    @apply bg-teal-100 text-teal-700 dark:bg-teal-900/30 dark:text-teal-400;
+  }
+  
+  .badge-amber {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+    @apply bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400;
+  }
+  
+  /* Property card specific */
+  .property-card {
+    @apply bg-card rounded-2xl overflow-hidden shadow-sm;
+    @apply hover:shadow-xl hover:shadow-slate-200/50 dark:hover:shadow-emerald-900/20;
+    @apply transition-all duration-300 hover:-translate-y-1;
+  }
+  
+  /* Category tag */
+  .category-tag {
+    @apply px-3 py-1.5 rounded-lg text-sm font-medium transition-all;
+  }
+  
+  .category-tag-active {
+    @apply bg-emerald-500 text-white shadow-md shadow-emerald-500/25;
+  }
+  
+  .category-tag-inactive {
+    @apply bg-slate-100 text-slate-600 hover:bg-slate-200;
+    @apply dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700;
+  }
+  
+  /* Input focus styles */
+  .input-emerald {
+    @apply focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500;
+  }
+  
+  /* Status indicators */
+  .status-active {
+    @apply bg-emerald-500;
+  }
+  
+  .status-pending {
+    @apply bg-amber-500;
+  }
+  
+  .status-inactive {
+    @apply bg-slate-400;
+  }
+}
+
+/* Utility classes */
+@layer utilities {
+  /* Text gradient */
+  .text-gradient-emerald {
+    @apply bg-gradient-to-r from-emerald-500 via-teal-500 to-emerald-600 bg-clip-text text-transparent;
+  }
+  
+  .text-gradient-slate {
+    @apply bg-gradient-to-r from-slate-900 to-slate-700 bg-clip-text text-transparent;
+    @apply dark:from-slate-100 dark:to-slate-300;
+  }
+  
+  /* Background patterns */
+  .bg-pattern-dots {
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%2310b981' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  
+  /* Gradient backgrounds */
+  .bg-gradient-emerald {
+    @apply bg-gradient-to-br from-emerald-500 to-teal-600;
+  }
+  
+  .bg-gradient-emerald-soft {
+    @apply bg-gradient-to-br from-emerald-50 via-teal-50/50 to-white;
+    @apply dark:from-emerald-950/30 dark:via-teal-950/20 dark:to-slate-900;
+  }
+  
+  /* Animations */
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+  
+  .animate-float-delayed {
+    animation: float 6s ease-in-out infinite;
+    animation-delay: 2s;
+  }
+  
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-20px);
+    }
+  }
+  
+  /* Pulse glow */
+  .animate-pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+  
+  @keyframes pulse-glow {
+    0%, 100% {
+      box-shadow: 0 0 20px var(--emerald-glow);
+    }
+    50% {
+      box-shadow: 0 0 40px var(--emerald-glow);
+    }
+  }
+  
+  /* Hide scrollbar but keep functionality */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  
+  /* Custom scrollbar */
+  .scrollbar-emerald {
+    scrollbar-width: thin;
+    scrollbar-color: oklch(0.65 0.19 160 / 0.5) transparent;
+  }
+  
+  .scrollbar-emerald::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  
+  .scrollbar-emerald::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  
+  .scrollbar-emerald::-webkit-scrollbar-thumb {
+    background: oklch(0.65 0.19 160 / 0.5);
+    border-radius: 3px;
+  }
+  
+  .scrollbar-emerald::-webkit-scrollbar-thumb:hover {
+    background: oklch(0.65 0.19 160 / 0.7);
+  }
+}
+
+/* Custom focus styles for accessibility */
+@layer base {
+  :focus-visible {
+    @apply outline-none ring-2 ring-emerald-500 ring-offset-2 ring-offset-background;
+  }
+  
+  /* Remove default focus for mouse users */
+  :focus:not(:focus-visible) {
+    @apply outline-none ring-0;
+  }
+}
+
+/* Print styles */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
